@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desert-water-iot"
+version = "0.1.0"
+description = "IoT framework for smart water metering, leak detection, and hydroponics optimization in desert environments"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Wsh7Ash"}]
+keywords = ["iot", "water", "hydroponics", "leak-detection", "desert", "mena", "influxdb"]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "streamlit>=1.28.0",
+    "influxdb-client>=1.36.0",
+    "paho-mqtt>=1.6.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "requests>=2.31.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "plotly>=5.17.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "black>=23.7.0", "isort>=5.12.0"]
+
+[project.scripts]
+desert-water-api = "desert_water_iot.api:main"
+desert-water-dashboard = "desert_water_iot.dashboard:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
